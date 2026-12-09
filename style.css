@@ -95,6 +95,51 @@ body {
     transform: translateY(-2px);
 }
 
+/* Scoreboard Styles */
+.scoreboard-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.scoreboard-section h2 {
+    font-size: 24px;
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.score-item {
+    padding: 15px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.score-item:hover {
+    background: rgba(0, 212, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.score-item h3 {
+    font-size: 14px;
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+
+.score-item p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+/* Responsive Design */
 @media (max-width: 480px) {
     .game-container {
         padding: 25px 18px;
@@ -106,5 +151,17 @@ body {
 
     .cell {
         font-size: 42px;
+    }
+
+    .score-item {
+        padding: 12px 5px;
+    }
+
+    .score-item h3 {
+        font-size: 12px;
+    }
+
+    .score-item p {
+        font-size: 24px;
     }
 }
