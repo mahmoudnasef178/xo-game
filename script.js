@@ -1,4 +1,4 @@
-
+// logic for the Tic Tac Toe game
 const cells = document.querySelectorAll(".cell");
 const gameStatus = document.getElementById("game-status");
 const restartButton = document.getElementById("restart-button");
