@@ -55,6 +55,12 @@ function checkResult() {
         return;
     }
 
+    if (!gameState.includes("")) {
+        gameStatus.textContent = "It's a Draw!";
+        gameActive = false;
+        return;
+    }
+
     switchPlayer();
 }
 
