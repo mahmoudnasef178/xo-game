@@ -3,9 +3,19 @@ const cells = document.querySelectorAll(".cell");
 const gameStatus = document.getElementById("game-status");
 const restartButton = document.getElementById("restart-button");
 
+const scoreX = document.getElementById("score-x");
+const scoreO = document.getElementById("score-o");
+const scoreDraw = document.getElementById("score-draw");
+
 let currentPlayer = "X";
 let gameActive = true;
 let gameState = ["", "", "", "", "", "", "", "", ""];
+
+let scores = {
+    X: 0,
+    O: 0,
+    draw: 0
+};
 
 const winningCombinations = [
     [0, 1, 2],
@@ -17,6 +27,12 @@ const winningCombinations = [
     [0, 4, 8],
     [2, 4, 6]
 ];
+
+function updateScoreboard() {
+    scoreX.textContent = scores.X;
+    scoreO.textContent = scores.O;
+    scoreDraw.textContent = scores.draw;
+}
 
 function handleCellClick(event) {
     const clickedCell = event.target;
@@ -51,12 +67,20 @@ function checkResult() {
 
     if (roundWon) {
         gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+
+        scores[currentPlayer]++;
+        updateScoreboard();
+
         gameActive = false;
         return;
     }
 
     if (!gameState.includes("")) {
         gameStatus.textContent = "It's a Draw!";
+
+        scores.draw++;
+        updateScoreboard();
+
         gameActive = false;
         return;
     }
@@ -87,3 +111,5 @@ cells.forEach(cell => {
 });
 
 restartButton.addEventListener("click", restartGame);
+
+updateScoreboard();
