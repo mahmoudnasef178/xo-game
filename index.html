@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple Tic Tac Toe game for two players.">
+
+    <title>XO Game</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <h1>XO Game</h1>
+            <p class="subtitle">Tic Tac Toe - Two Players</p>
+        </header>
+
+        <section class="game-section">
+
+            <h2 class="game-status" id="game-status" aria-live="polite">
+                Player X's Turn
+            </h2>
+
+            <div class="game-board" id="game-board">
+
+                <button class="cell" data-cell="0" aria-label="Cell 1"></button>
+                <button class="cell" data-cell="1" aria-label="Cell 2"></button>
+                <button class="cell" data-cell="2" aria-label="Cell 3"></button>
+
+                <button class="cell" data-cell="3" aria-label="Cell 4"></button>
+                <button class="cell" data-cell="4" aria-label="Cell 5"></button>
+                <button class="cell" data-cell="5" aria-label="Cell 6"></button>
+
+                <button class="cell" data-cell="6" aria-label="Cell 7"></button>
+                <button class="cell" data-cell="7" aria-label="Cell 8"></button>
+                <button class="cell" data-cell="8" aria-label="Cell 9"></button>
+
+            </div>
+
+            <button class="restart-button" id="restart-button">
+                Restart Game
+            </button>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
