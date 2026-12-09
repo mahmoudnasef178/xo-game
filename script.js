@@ -30,6 +30,31 @@ function handleCellClick(event) {
     clickedCell.textContent = currentPlayer;
     clickedCell.disabled = true;
 
+    checkResult();
+}
+
+function checkResult() {
+    let roundWon = false;
+
+    for (const combination of winningCombinations) {
+        const [a, b, c] = combination;
+
+        if (
+            gameState[a] !== "" &&
+            gameState[a] === gameState[b] &&
+            gameState[b] === gameState[c]
+        ) {
+            roundWon = true;
+            break;
+        }
+    }
+
+    if (roundWon) {
+        gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
+    }
+
     switchPlayer();
 }
 
